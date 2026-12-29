@@ -1,0 +1,16 @@
+{# Home Assistant → Developer Tools → Template. Edit t and f. #}
+{% set t = 22 %}
+{% set f = 37 %}
+{% set temps = [0,0,16,48,32,96,112,80,64,192,208,144,128,160,176] %}
+{% if t is integer and 16 <= t <= 30 and (f == 'auto' or (f is integer and 1 <= f <= 100)) %}
+{% set s = 102 if f == 'auto' else f %}
+{% set g = 191 if s == 102 else 255 if s <= 20 else 159 if s <= 40 else 95 if s <= 60 else 63 %}
+{% set a = temps[t-16] %}
+{% set flag = 16 if t == 16 else 0 %}
+{% set main = 'B2 4D %02X %02X %02X %02X' | format(g,255-g,a,255-a) %}
+{{ main }}
+{{ main }}
+{{ 'D5 %02X 00 %02X 00 %02X' | format(s,flag,(213+s+flag)%256) }}
+{% else %}
+Invalid setting
+{% endif %}
