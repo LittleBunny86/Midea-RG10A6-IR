@@ -4,7 +4,7 @@ import argparse
 TEMP = bytes.fromhex("00 00 10 30 20 60 70 50 40 C0 D0 90 80 A0 B0")
 COMMANDS = {"off": 0xB27BE0, "led": 0xB9F509,
             "swing_on": 0xB9F504, "swing_off": 0xB9F505}
-# Position 2 is inferred from adjacent codes.
+# Position 2 confirmed: 0xB9F52B.
 COMMANDS.update({f"pos{i}": 0xB9F529 + i for i in range(1, 6)})
 
 
