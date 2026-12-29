@@ -61,7 +61,7 @@ T   00 00 10 30 20 60 70 50 40 C0 D0 90 80 A0 B0
 | swing_on | Start swing 开扫风 | B9F504 |
 | swing_off | Stop swing 停扫风 | B9F505 |
 | pos1 | Position 1 固定风向 | B9F52A |
-| pos2 | Position 2 **已确认 / confirmed** | B9F52B |
+| pos2 | Position 2 | B9F52B |
 | pos3 | Position 3 | B9F52C |
 | pos4 | Position 4 | B9F52D |
 | pos5 | Position 5 | B9F52E |
